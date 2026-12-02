@@ -13,6 +13,7 @@
     />
 </head>
 <body>
+    <noscript><p style="padding: 16px; text-align: center;">Enable JavaScript to search GitHub profiles and view recent searches.</p></noscript>
 
     <div class="background"></div>
 
@@ -31,10 +32,12 @@
                 <input
                     type="text"
                     id="usernameInput"
+                    aria-label="GitHub username"
                     placeholder="Enter GitHub Username..."
+                    autocomplete="off"
                 />
 
-                <button id="searchBtn">
+                <button type="button" id="searchBtn">
                     Search
                 </button>
             </div>
@@ -46,24 +49,24 @@
             <div class="history-header">
                 <h3>Recent Searches</h3>
 
-                <button id="clearHistoryBtn" class="clear-btn">
+                <button type="button" id="clearHistoryBtn" class="clear-btn">
                     Clear History
                 </button>
             </div>
 
-            <ul id="historyList"></ul>
+            <ul id="historyList" aria-label="Recent GitHub searches"></ul>
 
         </section>
 
-        <section id="loader" class="loader hidden">
+        <section id="loader" class="loader hidden" role="status" aria-live="polite">
 
-            <div class="spinner"></div>
+            <div class="spinner" aria-hidden="true"></div>
 
-            <p>Fetching GitHub Profile...</p>
+            <p id="loaderText">Fetching GitHub profile...</p>
 
         </section>
 
-        <section id="resultContainer"></section>
+        <section id="resultContainer" aria-live="polite"></section>
 
     </main>
 

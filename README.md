@@ -1,3 +1,21 @@
+# Task 6 — GitHub Profile Finder
+
+Internship project submission by **Manan Khunt (24CE057)**.
+
+## Current version
+
+Added animated profile feedback, reduced-motion handling, request cancellation and stale-response protection, safe profile URL handling, and guarded browser storage.
+
+## Attribution
+
+Based on the [original reference implementation by Poojan / PoojanDave09](https://github.com/PoojanDave09/synent-task6-githubfinder-poojan). Original commit history and credit are preserved. This version extends the reference implementation with coding assistance.
+
+## Run locally
+
+Clone this repository, then run `python -m http.server 8000` in its folder and open `http://localhost:8000`. No build step is required.
+
+---
+
 # GitHub Profile Finder
 
 A modern GitHub Profile Finder application built using HTML, CSS, and Vanilla JavaScript.
@@ -79,7 +97,7 @@ GitHub-Profile-Finder/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/PoojanDave09/github-profile-finder.git
+git clone https://github.com/riskeyccnt-ai/githubfinder_intern.git
 ```
 
 ### Open Project

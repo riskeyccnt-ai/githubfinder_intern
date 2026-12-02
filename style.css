@@ -15,6 +15,101 @@
         #7c3aed,
         #06b6d4
     );
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-fast: 220ms;
+    --motion-entrance: 480ms;
+}
+
+@keyframes detailEntrance {
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes feedbackReveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .header,
+    .search-section,
+    .history-section {
+        animation: detailEntrance var(--motion-entrance) var(--ease-out) both;
+    }
+    .search-section { animation-delay: 70ms; }
+    .history-section { animation-delay: 140ms; }
+
+    .loader:not(.hidden) {
+        animation: feedbackReveal var(--motion-fast) var(--ease-out) both;
+    }
+
+    .profile-card {
+        animation: detailEntrance var(--motion-entrance) var(--ease-out) both;
+    }
+
+    .stat {
+        animation: detailEntrance 420ms var(--ease-out) both;
+    }
+    .stat:nth-child(1) { animation-delay: 110ms; }
+    .stat:nth-child(2) { animation-delay: 180ms; }
+    .stat:nth-child(3) { animation-delay: 250ms; }
+
+    .error-card {
+        animation: feedbackReveal 280ms var(--ease-out) both;
+    }
+}
+
+@media (hover: hover) {
+    .search-box button:not(:disabled):hover {
+        filter: brightness(1.08);
+        box-shadow: 0 8px 22px rgba(6, 182, 212, 0.25);
+    }
+    .clear-btn:not(:disabled):hover {
+        background: rgba(255,255,255,0.15);
+        color: var(--text);
+        border-color: rgba(255,255,255,0.28);
+    }
+    #historyList li:hover {
+        background: rgba(255,255,255,0.16);
+        border-color: rgba(6,182,212,0.45);
+    }
+    .stat:hover {
+        background: rgba(255,255,255,0.12);
+        border-color: rgba(6,182,212,0.35);
+        box-shadow: 0 8px 24px rgba(6,182,212,0.15);
+    }
+    .btn:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 8px 22px rgba(6,182,212,0.25);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .search-box button:not(:disabled):hover,
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+    #historyList li:hover {
+        transform: translateY(-2px);
+    }
+    .stat:hover {
+        transform: translateY(-4px);
+    }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+#historyList li:focus-visible {
+    outline: 2px solid #06b6d4;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 body {
@@ -77,13 +172,21 @@ body {
 
 .search-box input {
     flex: 1;
+    min-width: 0;
     padding: 15px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: rgba(255,255,255,0.05);
     color: white;
+    font-family: inherit;
     font-size: 16px;
     outline: none;
+    transition: border-color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.search-box input:focus {
+    border-color: rgba(6, 182, 212, 0.7);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
 }
 
 .search-box button {
@@ -93,16 +196,18 @@ body {
     background: var(--gradient);
     color: white;
     cursor: pointer;
-    transition: 0.3s;
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: 600;
+    transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), filter var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out);
 }
 
-.search-box button:hover {
-    transform: translateY(-2px);
+.search-box button:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .search-box button:disabled {
-    opacity: 0.6;
+    opacity: 0.65;
     cursor: not-allowed;
 }
 
@@ -114,17 +219,27 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.history-header h3 {
-    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
 }
 
 .clear-btn {
     padding: 8px 15px;
-    border: none;
+    border: 1px solid var(--border);
     border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: var(--secondary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out);
+}
+
+.clear-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 #historyList {
@@ -136,29 +251,46 @@ body {
 
 #historyList li {
     background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
     padding: 8px 15px;
     border-radius: 20px;
     cursor: pointer;
-    transition: 0.3s;
+    font-size: 0.9rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
 }
 
-#historyList li:hover {
-    background: rgba(255,255,255,0.15);
+#historyList li:active {
+    transform: scale(0.97);
 }
 
 .loader {
     text-align: center;
-    margin: 40px 0;
+    margin: 32px auto;
+    padding: 28px 20px;
+    max-width: 340px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+}
+
+.loader p {
+    margin-top: 14px;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 .spinner {
-    width: 60px;
-    height: 60px;
-    border: 5px solid rgba(255,255,255,0.2);
-    border-top: 5px solid #06b6d4;
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255,255,255,0.18);
+    border-top: 4px solid #06b6d4;
     border-radius: 50%;
     margin: auto;
-    animation: spin 1s linear infinite;
+    animation: spin 0.85s linear infinite;
 }
 
 @keyframes spin {
@@ -177,7 +309,6 @@ body {
     border: 1px solid var(--border);
     border-radius: 25px;
     padding: 30px;
-    animation: fadeIn 0.6s ease;
 }
 
 .profile-top {
@@ -191,10 +322,14 @@ body {
     height: 180px;
     border-radius: 50%;
     border: 4px solid #06b6d4;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .profile-info {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .profile-info h2 {
@@ -215,10 +350,12 @@ body {
 
 .stat {
     background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
     padding: 15px;
     border-radius: 15px;
     min-width: 120px;
     text-align: center;
+    transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
 }
 
 .buttons {
@@ -228,60 +365,136 @@ body {
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     padding: 12px 20px;
     border-radius: 10px;
+    border: 1px solid transparent;
     color: white;
     background: var(--gradient);
-    transition: 0.3s;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), filter var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
 }
 
-.btn:hover {
-    transform: translateY(-2px);
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-copy.copied {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: rgba(16, 185, 129, 0.45);
 }
 
 .error-card {
-    background: rgba(255,0,0,0.12);
-    border: 1px solid rgba(255,0,0,0.3);
-    padding: 20px;
-    border-radius: 15px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    padding: 22px;
+    border-radius: 16px;
     text-align: center;
+    backdrop-filter: blur(12px);
 }
 
-@keyframes fadeIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.error-card h3 {
+    color: #fca5a5;
+    margin-bottom: 6px;
 }
 
-@media(max-width:768px){
+.error-card p {
+    color: #fee2e2;
+}
 
-    .search-box{
+@media (max-width: 768px) {
+    .search-box {
         flex-direction: column;
     }
 
-    .profile-top{
+    .profile-info { width: 100%; }
+
+    .profile-top {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
 
-    .stats{
+    .stats {
         justify-content: center;
     }
 
-    .buttons{
+    .buttons {
         justify-content: center;
     }
 
-    .header h1{
+    .header h1 {
         font-size: 2rem;
     }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 22px 0;
+    }
+
+    .profile-card {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .profile-top img {
+        width: 132px;
+        height: 132px;
+    }
+
+    .stat {
+        min-width: 92px;
+        flex: 1 1 90px;
+        padding: 12px 10px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 50px;
+    }
+}
+
+/* Profile discovery styled as a digital scanner. */
+.profile-card {position:relative;overflow:hidden;}
+.profile-card::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,#22d3ee44 50%,transparent 60%);transform:translateY(-110%);}
+@media(prefers-reduced-motion:no-preference) {
+ .profile-card::before {animation:profileScan 1.3s ease-out .1s;}
+ .profile-top img {animation:avatarMaterialize .85s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 35px #06b6d433;}
+ .loader .spinner {box-shadow:0 0 35px #06b6d466,inset 0 0 18px #7c3aed55;}
+ .header h1 {background-size:200% 200%;animation:finderGlow 6s ease-in-out infinite;}
+ .background {animation:ambientDrift 12s ease-in-out infinite alternate;}
+}
+@keyframes profileScan {to {transform:translateY(110%);}}
+@keyframes avatarMaterialize {from {opacity:0;transform:scale(.65) rotate(-12deg);filter:blur(8px);}to{opacity:1;transform:scale(1);filter:blur(0);}}
+@keyframes finderGlow {50%{background-position:100% 50%;filter:drop-shadow(0 0 15px #06b6d444);}}
+@keyframes ambientDrift {to{transform:scale(1.1) translateY(-2%);}}
+
+
+/* Interactive light follows the pointer without moving content. */
+.interactive-light { position:relative; isolation:isolate; }
+.interactive-light::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(260px circle at var(--light-x,-400px) var(--light-y,-400px),rgba(96,165,250,.18),transparent 72%);
+  opacity:0; transition:opacity .3s;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .interactive-light:hover::after {opacity:1;}
+}
+.energy-ring {position:fixed; width:24px; height:24px; margin:-12px; border:2px solid #60a5fa; border-radius:50%; pointer-events:none; z-index:9999; animation:energyRing .6s ease-out forwards;}
+@keyframes energyRing {to {transform:scale(4);opacity:0;}}
+.effects-paused *, .effects-paused *::before, .effects-paused *::after {animation-play-state:paused !important;}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {animation:none !important;transition:none !important;}
+  .energy-ring,.interactive-light::after {display:none;}
 }
